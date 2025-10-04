@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DebtFree - Personal Debt Management</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <h2>Loading DebtFree...</h2>
+    </div>
+
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-section hidden">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>DebtFree</h1>
+                    <p>Take control of your financial future</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Create one</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden">
+                    <h2>Create Account</h2>
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" value="Sanjay" required>
+                        <span class="error-message" id="register-name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" value="sanjay@gmail.com" required>
+                        <span class="error-message" id="register-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" value="Sanjay@2005" required>
+                        <div class="password-strength" id="password-strength"></div>
+                        <span class="error-message" id="register-password-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" value="Sanjay@2005" required>
+                        <span class="error-message" id="register-confirm-password-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-section" class="app-section hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>DebtFree</h1>
+                </div>
+                <div class="nav-menu">
+                    <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+                    <button class="nav-item" data-tab="debts">Debts</button>
+                    <button class="nav-item" data-tab="income">Income & Expenses</button>
+                    <button class="nav-item" data-tab="recommendations">Strategy</button>
+                </div>
+                <div class="nav-actions">
+                    <span id="user-name" class="user-name"></span>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content active">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Financial Dashboard</h2>
+                    <p>Your complete financial overview</p>
+                </div>
+
+                <!-- Financial Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon debt-icon">💰</div>
+                        <div class="card-content">
+                            <h3>Total Debt</h3>
+                            <p class="card-value" id="total-debt">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon income-icon">📈</div>
+                        <div class="card-content">
+                            <h3>Monthly Income</h3>
+                            <p class="card-value" id="monthly-income">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon expenses-icon">📊</div>
+                        <div class="card-content">
+                            <h3>Monthly Expenses</h3>
+                            <p class="card-value" id="monthly-expenses">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon available-icon">💳</div>
+                        <div class="card-content">
+                            <h3>Available for Debt</h3>
+                            <p class="card-value" id="available-for-debt">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Health Score -->
+                <div class="dashboard-section">
+                    <h3>Financial Health Score</h3>
+                    <div class="health-score-container">
+                        <div class="health-score-circle">
+                            <svg class="health-score-svg" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" class="health-score-bg"></circle>
+                                <circle cx="60" cy="60" r="50" class="health-score-fill" id="health-score-circle"></circle>
+                            </svg>
+                            <div class="health-score-text">
+                                <span id="health-score-value">0</span>
+                                <span class="health-score-label">Score</span>
+                            </div>
+                        </div>
+                        <div class="health-score-details">
+                            <div class="score-factor">
+                                <span class="factor-label">Debt-to-Income Ratio</span>
+                                <span class="factor-value" id="debt-ratio">0%</span>
+                            </div>
+                            <div class="score-factor">
+                                <span class="factor-label">Payment Coverage</span>
+                                <span class="factor-value" id="payment-coverage">0%</span>
+                            </div>
+                            <div class="score-factor">
+                                <span class="factor-label">Debt Diversity</span>
+                                <span class="factor-value" id="debt-diversity">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activity-list">
+                        <div class="empty-state">
+                            <p>No recent activity. Start by adding your debts and income information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Debts Tab -->
+        <div id="debts-tab" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Debt Management</h2>
+                    <button class="btn btn-primary" id="add-debt-btn">Add New Debt</button>
+                </div>
+
+                <div class="debts-container">
+                    <div class="debts-list" id="debts-list">
+                        <div class="empty-state">
+                            <h3>No debts added yet</h3>
+                            <p>Start by adding your first debt to begin tracking your financial journey.</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('add-debt-btn').click()">Add Your First Debt</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Income & Expenses Tab -->
+        <div id="income-tab" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Income & Expenses</h2>
+                </div>
+
+                <div class="income-expenses-grid">
+                    <!-- Income Section -->
+                    <div class="income-section">
+                        <div class="section-header">
+                            <h3>Monthly Income</h3>
+                            <button class="btn btn-primary" id="add-income-btn">Add Income</button>
+                        </div>
+                        <div class="income-list" id="income-list">
+                            <div class="empty-state">
+                                <p>No income sources added yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div class="expenses-section">
+                        <div class="section-header">
+                            <h3>Monthly Expenses</h3>
+                            <button class="btn btn-primary" id="add-expense-btn">Add Expense</button>
+                        </div>
+                        <div class="expenses-list" id="expenses-list">
+                            <div class="empty-state">
+                                <p>No expenses added yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Tab -->
+        <div id="recommendations-tab" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Debt Repayment Strategy</h2>
+                    <p>Personalized recommendations to become debt-free faster</p>
+                </div>
+
+                <div class="strategy-selector">
+                    <button class="strategy-btn active" data-strategy="avalanche">Debt Avalanche</button>
+                    <button class="strategy-btn" data-strategy="snowball">Debt Snowball</button>
+                </div>
+
+                <div id="recommendations-content">
+                    <div class="empty-state">
+                        <h3>Add your debts and income to get personalized recommendations</h3>
+                        <p>We'll analyze your financial situation and provide the best strategy for your debt freedom journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Add Debt Modal -->
+        <div id="add-debt-modal" class="modal">
+            <div class="modal-header">
+                <h3>Add New Debt</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="add-debt-form">
+                <div class="form-group">
+                    <label for="debt-name">Debt Name</label>
+                    <input type="text" id="debt-name" placeholder="Credit Card, Car Loan, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="debt-balance">Current Balance</label>
+                    <input type="number" id="debt-balance" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="debt-interest">Interest Rate (%)</label>
+                    <input type="number" id="debt-interest" placeholder="0.00" step="0.01" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="debt-minimum">Minimum Payment</label>
+                    <input type="number" id="debt-minimum" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="debt-due">Due Date</label>
+                    <input type="date" id="debt-due" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Debt</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Income Modal -->
+        <div id="add-income-modal" class="modal">
+            <div class="modal-header">
+                <h3>Add Income Source</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="add-income-form">
+                <div class="form-group">
+                    <label for="income-source">Income Source</label>
+                    <input type="text" id="income-source" placeholder="Salary, Freelance, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="income-amount">Monthly Amount</label>
+                    <input type="number" id="income-amount" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Income</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Expense Modal -->
+        <div id="add-expense-modal" class="modal">
+            <div class="modal-header">
+                <h3>Add Monthly Expense</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="add-expense-form">
+                <div class="form-group">
+                    <label for="expense-category">Expense Category</label>
+                    <select id="expense-category" required>
+                        <option value="">Select Category</option>
+                        <option value="housing">Housing</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="food">Food & Groceries</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-description">Description</label>
+                    <input type="text" id="expense-description" placeholder="Rent, Gas, Groceries, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">Monthly Amount</label>
+                    <input type="number" id="expense-amount" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/utils/crypto.js"></script>
+    <script src="src/utils/validation.js"></script>
+    <script src="src/services/storage.js"></script>
+    <script src="src/services/auth.js"></script>
+    <script src="src/services/debt-calculator.js"></script>
+    <script src="src/controllers/ui-controller.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
